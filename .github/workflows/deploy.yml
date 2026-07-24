@@ -1,0 +1,60 @@
+name: Deploy Slidev to GitHub Pages
+
+# Compila la presentación (npm run build → dist/) y la publica en GitHub Pages.
+# Requisito: en Settings → Pages, elige Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos que necesita el despliegue a Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita despliegues solapados
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: npm install
+
+      # IMPORTANTE: --base debe coincidir con el nombre del repo,
+      # porque el sitio se sirve en https://sosiman.github.io/sosislides.dev/
+      - name: Compilar la web (slidev build)
+        run: npm run build -- --base /sosislides.dev/ --out dist
+
+      # Fallback para rutas profundas de la SPA en GitHub Pages
+      - name: Copiar index.html como 404.html
+        run: cp dist/index.html dist/404.html
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
