@@ -1,0 +1,138 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║   SOSISLIDE.DEV — DEPENDENCIAS, INSTALACIÓN Y EXPORTACIÓN A PDF/WEB     ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Este archivo resume TODO lo necesario para:
+  1) Instalar el proyecto
+  2) Verlo en el navegador
+  3) Exportarlo a PDF
+  4) Convertirlo en una web lista para hosting
+
+(Guía ampliada y con capturas conceptuales en: docs/EXPORTAR-PDF.md e docs/INSTALACION.md)
+
+
+────────────────────────────────────────────────────────────────────────
+  PASO 0 · REQUISITOS PREVIOS
+────────────────────────────────────────────────────────────────────────
+
+  Necesitas Node.js 18 o superior. Comprueba que lo tienes:
+
+      node --version        (debería mostrar v18.x, v20.x o v22.x)
+      npm --version
+
+  Si NO tienes Node, descárgalo aquí:  https://nodejs.org/en/download
+
+  (Opcional pero recomendado) instalar pnpm, el gestor que usa Slidev:
+
+      npm install -g pnpm
+
+
+────────────────────────────────────────────────────────────────────────
+  PASO 1 · INSTALAR EL PROYECTO
+────────────────────────────────────────────────────────────────────────
+
+  Sitúate dentro de la carpeta del proyecto y ejecuta UNO de estos:
+
+      npm install
+      pnpm install
+
+  Esto descarga Slidev, Vue, los temas y demás dependencias.
+
+
+────────────────────────────────────────────────────────────────────────
+  PASO 2 · VER LA PRESENTACIÓN EN EL NAVEGADOR (desarrollo)
+────────────────────────────────────────────────────────────────────────
+
+      npm run dev
+      pnpm dev
+
+  Se abre automáticamente en:   http://localhost:3030
+
+  - Edita "slides.md" y guarda: la página se recarga sola.
+  - Atajos: [espacio] avanzar · [f] pantalla completa · [o] vista general · [p] modo presentador.
+
+
+────────────────────────────────────────────────────────────────────────
+  PASO 3 · EXPORTAR A PDF  (documento interactivo con enlaces clicables)
+────────────────────────────────────────────────────────────────────────
+
+  >>> IMPORTANTE: la exportación usa un navegador headless (Playwright/Chromium).
+      La PRIMERA vez debes instalarlo. Solo se hace una vez.
+
+  3.1 · Instalar el motor de exportación (una sola vez):
+
+      pnpm add -D playwright-chromium
+      pnpm exec playwright install
+
+      (con npm sería:)
+      npm install -D playwright-chromium
+      npx playwright install chromium
+
+  3.2 · Exportar a PDF:
+
+      pnpm exec slidev export                         (PDF estándar)
+      npx slidev export                               (equivalente con npm)
+
+      npx slidev export --format pdf --per-slide      (una página por slide;
+                                                       recomendado si usas
+                                                       clics/animaciones v-click)
+
+      También tienes atajos ya configurados en package.json:
+
+          npm run export            -> genera el PDF
+          npm run export:per-slide  -> PDF con una página por slide
+          npm run export:png        -> exporta cada slide como imagen PNG
+
+  3.3 · Exportar directamente desde el navegador:
+
+      Con "npm run dev" corriendo, abre:   http://localhost:3030/export
+      y usa el diálogo de impresión del navegador (Guardar como PDF).
+
+
+────────────────────────────────────────────────────────────────────────
+  PASO 4 · CONVERTIR TODO EN UNA WEB (lista para hosting)
+────────────────────────────────────────────────────────────────────────
+
+      npm run build
+      pnpm run build
+
+  Genera la carpeta "dist/" con TODO el código de la web (HTML+CSS+JS).
+  Esa carpeta es 100% estática y se puede subir a cualquier hosting:
+
+      - Netlify  -> ya configurado en netlify.toml
+      - Vercel   -> ya configurado en vercel.json
+      - GitHub Pages -> sube el contenido de dist/
+                        (si el sitio NO está en la raíz del dominio:)
+                        npm run build -- --base /nombre-del-repo/
+
+  Para previsualizar el resultado del build en local:
+
+      npm run preview
+
+
+────────────────────────────────────────────────────────────────────────
+  RESUMEN DE COMANDOS BÁSICOS (chuleta rápida)
+────────────────────────────────────────────────────────────────────────
+
+  node --version                       # comprobar Node
+  npm install  /  pnpm install         # instalar dependencias
+  npm run dev                          # ver en el navegador (localhost:3030)
+  pnpm add -D playwright-chromium      # (1 vez) motor para exportar PDF
+  pnpm exec playwright install         # (1 vez) descargar Chromium
+  pnpm exec slidev export              # exportar a PDF
+  npx slidev export --per-slide        # PDF: una página por slide
+  http://localhost:3030/export         # exportar desde el navegador
+  npm run build                        # generar web estática en dist/
+  npm run preview                      # previsualizar el dist/
+
+
+────────────────────────────────────────────────────────────────────────
+  NOTAS ÚTILES
+────────────────────────────────────────────────────────────────────────
+
+  - Iconos: van en public/images/ y se referencian con /images/nombre.png
+  - @iconify/vue permite iconos vectoriales:  pnpm add @iconify/vue
+  - Los nombres de archivo distinguen mayúsculas/minúsculas en el build.
+  - Ejemplo ya exportado en:  ejemplos/slides-export.pdf
+  - Ejemplo de presentación:  ejemplos/slides.md
+  - Ejemplo de web sin instalar nada: ejemplos/ejemplo-web.html (ábrelo con doble clic)

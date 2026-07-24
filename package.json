@@ -1,0 +1,32 @@
+{
+  "name": "sosislide.dev",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Plantilla profesional de Slidev para generar diagramas de red, documentos PDF interactivos y sitios HTML espectaculares. Incluye una biblioteca de +990 iconos (Cisco, AWS, Azure, Google Cloud) y skills listas para agentes de IA.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "preview": "vite preview --outDir dist",
+    "export": "slidev export",
+    "export:pdf": "slidev export --format pdf --output ejemplos/slides-export.pdf",
+    "export:per-slide": "slidev export --format pdf --per-slide --output ejemplos/slides-export.pdf",
+    "export:png": "slidev export --format png --output export",
+    "example:dev": "slidev ejemplos/slides.md --open",
+    "example:build": "slidev build ejemplos/slides.md --base /ejemplo/ --out ../dist/ejemplo"
+  },
+  "dependencies": {
+    "@iconify/vue": "^5.0.0",
+    "@slidev/cli": "^52.5.0",
+    "@slidev/theme-default": "latest",
+    "@slidev/theme-seriph": "latest",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.56.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

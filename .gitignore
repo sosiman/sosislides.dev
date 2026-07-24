@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Salida de build de Slidev (se regenera con `npm run build`)
+dist/
+
+# Exportaciones generadas (PNG). El PDF de ejemplo SÍ se versiona en ejemplos/
+export/
+*.local
+
+# Cache de Slidev / Vite
+.slidev/
+.vite/
+components.d.ts
+.temp/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

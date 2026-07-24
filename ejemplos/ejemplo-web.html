@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOSISLIDE.DEV — Ejemplo Web Espectacular</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg2: #0f172a;
+    --card: rgba(148, 163, 184, 0.08);
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --sky: #38bdf8;
+    --emerald: #34d399;
+    --amber: #f59e0b;
+    --violet: #a78bfa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: var(--sky); text-decoration: none; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 90px 0; position: relative; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(1200px 600px at 20% 10%, rgba(56,189,248,0.18), transparent 60%),
+      radial-gradient(900px 500px at 85% 30%, rgba(167,139,250,0.16), transparent 60%),
+      radial-gradient(700px 500px at 50% 100%, rgba(52,211,153,0.14), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--sky);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(120deg, #7dd3fc, #a78bfa 45%, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fadeInUp 0.8s ease 0.1s both;
+  }
+  .hero p {
+    max-width: 640px;
+    color: var(--muted);
+    font-size: clamp(1rem, 2.4vw, 1.3rem);
+    margin: 24px auto 36px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(120deg, #0ea5e9, #6366f1);
+    color: #fff;
+    box-shadow: 0 10px 30px -10px rgba(99,102,241,0.6);
+  }
+  .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
+  .btn:hover { transform: translateY(-3px); }
+  .scroll-hint { margin-top: 60px; color: var(--muted); font-size: 13px; animation: bounce 2s infinite; }
+
+  /* ---------- SECTION TITLES ---------- */
+  .kicker { color: var(--sky); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; }
+  h2.title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin: 8px 0 12px; }
+  .lead { color: var(--muted); max-width: 620px; margin-bottom: 48px; }
+
+  /* ---------- FEATURE CARDS ---------- */
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .feature {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+  }
+  .feature:hover { transform: translateY(-6px); border-color: var(--sky); background: rgba(56,189,248,0.06); }
+  .feature .ic { font-size: 34px; }
+  .feature h3 { margin: 14px 0 8px; font-size: 1.25rem; }
+  .feature p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- STATS ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; }
+  .stat { text-align: center; padding: 26px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+  .stat .num { font-size: 2.6rem; font-weight: 800; background: linear-gradient(120deg,#38bdf8,#a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat .lbl { color: var(--muted); font-size: 14px; }
+
+  /* ---------- ICON GRID ---------- */
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px; }
+  .icon-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .icon-cell:hover { transform: scale(1.08); background: rgba(56,189,248,0.08); }
+  .icon-cell img { width: 46px; height: 46px; object-fit: contain; }
+  .icon-cell span { font-size: 10px; color: var(--muted); text-align: center; }
+
+  /* ---------- DIAGRAM ---------- */
+  .diagram-box { border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(180deg, rgba(15,23,42,0.6), rgba(2,6,23,0.6)); padding: 24px; }
+  .diagram-box svg { width: 100%; height: auto; }
+  .node-float { animation: float 4s ease-in-out infinite; }
+
+  /* ---------- TERMINAL ---------- */
+  .term { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 60px -20px rgba(0,0,0,0.8); }
+  .term-bar { background: #1e293b; padding: 10px 14px; display: flex; gap: 8px; align-items: center; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .term-body { background: #0a0f1c; padding: 20px; font-family: 'Consolas', 'Courier New', monospace; font-size: 14px; }
+  .term-body .cmt { color: #64748b; }
+  .term-body .p1 { color: #34d399; }
+  .term-body .p2 { color: #38bdf8; }
+  .term-body .p3 { color: #f59e0b; }
+
+  /* ---------- CLOUD ---------- */
+  .clouds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .cloud { padding: 26px; border-radius: 18px; text-align: center; border: 1px solid var(--border); }
+  .cloud img { width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px; }
+  .cloud.aws { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); }
+  .cloud.azure { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.3); }
+  .cloud.gcp { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); }
+  .cloud .big { font-size: 48px; }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); }
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes dash { to { stroke-dashoffset: -20; } }
+  .flow { stroke-dasharray: 6 6; animation: dash 1s linear infinite; }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">◆ SLIDEV · DIAGRAMAS · PDF · WEB</span>
+    <h1>SOSISLIDE.DEV</h1>
+    <p>Presentaciones técnicas espectaculares: diagramas de red interactivos, exportación a PDF y webs listas para hostear — todo desde Markdown.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#diagrama">Ver diagrama de red</a>
+      <a class="btn btn-ghost" href="#comandos">Cómo empezar</a>
+    </div>
+    <div class="scroll-hint">▼ desplázate para explorar</div>
+  </div>
+</header>
+
+<!-- ================= CAPACIDADES ================= -->
+<section class="wrap reveal">
+  <span class="kicker">Qué puedes crear</span>
+  <h2 class="title">Tres formatos, una sola fuente</h2>
+  <p class="lead">Escribe una vez en <code>slides.md</code> y publica en el formato que necesites.</p>
+  <div class="grid3">
+    <div class="feature">
+      <div class="ic">🗺️</div>
+      <h3>Diagramas de red</h3>
+      <p>Topologías estilo Cisco Packet Tracer con SVG e iconos reales de routers, switches y firewalls.</p>
+    </div>
+    <div class="feature">
+      <div class="ic">📄</div>
+      <h3>PDF interactivo</h3>
+      <p>Exporta con enlaces clicables y una página por paso de animación. Ideal para entregables.</p>
+    </div>
+    <div class="feature">
+      <div class="ic">🌐</div>
+      <h3>Web espectacular</h3>
+      <p>Un <code>npm run build</code> genera una web estática lista para Netlify, Vercel o GitHub Pages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="wrap reveal">
+  <div class="stats">
+    <div class="stat"><div class="num">994</div><div class="lbl">iconos incluidos</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">nubes (AWS·Azure·GCP)</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">iconos vectoriales</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">comando para publicar</div></div>
+  </div>
+</section>
+
+<!-- ================= DIAGRAMA DE RED ================= -->
+<section class="wrap reveal" id="diagrama">
+  <span class="kicker">Ejemplo real</span>
+  <h2 class="title">Diagrama de red con VLANs</h2>
+  <p class="lead">Construido con SVG + iconos PNG de la biblioteca. Los enlaces animados muestran el tráfico.</p>
+  <div class="diagram-box">
+    <svg viewBox="0 0 900 460">
+      <!-- FONDO: zonas VLAN -->
+      <rect x="30" y="250" width="380" height="180" rx="14" fill="#0ea5e9" opacity="0.08" stroke="#0ea5e9" stroke-opacity="0.4" />
+      <text x="50" y="278" fill="#38bdf8" font-size="15" font-weight="bold">VLAN 10 · Oficina</text>
+      <rect x="490" y="250" width="380" height="180" rx="14" fill="#34d399" opacity="0.08" stroke="#34d399" stroke-opacity="0.4" />
+      <text x="510" y="278" fill="#34d399" font-size="15" font-weight="bold">VLAN 20 · Servidores</text>
+      <!-- CONEXIONES -->
+      <line x1="450" y1="90" x2="450" y2="150" stroke="#64748b" stroke-width="2" />
+      <line class="flow" x1="450" y1="180" x2="200" y2="320" stroke="#38bdf8" stroke-width="2.5" />
+      <line class="flow" x1="450" y1="180" x2="700" y2="320" stroke="#34d399" stroke-width="2.5" />
+      <line x1="200" y1="360" x2="120" y2="360" stroke="#64748b" stroke-width="2" />
+      <line x1="200" y1="360" x2="300" y2="360" stroke="#64748b" stroke-width="2" />
+      <line x1="700" y1="360" x2="620" y2="360" stroke="#64748b" stroke-width="2" />
+      <line x1="700" y1="360" x2="790" y2="360" stroke="#64748b" stroke-width="2" />
+      <!-- DISPOSITIVOS -->
+      <image class="node-float" href="../public/images/firewall-cisco.png" x="410" y="30" width="80" height="80" />
+      <image href="../public/images/router-azul-cisco.png" x="405" y="140" width="90" height="90" />
+      <image href="../public/images/switch-cisco.png" x="160" y="300" width="80" height="80" />
+      <image href="../public/images/switch-cisco.png" x="660" y="300" width="80" height="80" />
+      <image href="../public/images/computer.png" x="85" y="330" width="60" height="60" />
+      <image href="../public/images/LAPTOP-AZUL-CISCO.png" x="270" y="330" width="60" height="60" />
+      <image href="../public/images/server-azul-cisco.png" x="585" y="330" width="60" height="60" />
+      <image href="../public/images/database-cisco.png" x="760" y="330" width="60" height="60" />
+      <!-- ETIQUETAS -->
+      <text x="450" y="128" fill="#e2e8f0" font-size="13" text-anchor="middle">Firewall</text>
+      <text x="450" y="248" fill="#e2e8f0" font-size="13" text-anchor="middle">Router Core</text>
+      <text x="200" y="398" fill="#e2e8f0" font-size="12" text-anchor="middle">Switch A</text>
+      <text x="700" y="398" fill="#e2e8f0" font-size="12" text-anchor="middle">Switch B</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= ICON GRID ================= -->
+<section class="wrap reveal">
+  <span class="kicker">Biblioteca incluida</span>
+  <h2 class="title">Iconos listos para arrastrar</h2>
+  <p class="lead">Una muestra de los 994 iconos incluidos en <code>public/images/</code>.</p>
+  <div class="icons">
+    <div class="icon-cell"><img src="../public/images/router-azul-cisco.png" alt=""><span>Router</span></div>
+    <div class="icon-cell"><img src="../public/images/switch-cisco.png" alt=""><span>Switch</span></div>
+    <div class="icon-cell"><img src="../public/images/firewall-cisco.png" alt=""><span>Firewall</span></div>
+    <div class="icon-cell"><img src="../public/images/server-azul-cisco.png" alt=""><span>Servidor</span></div>
+    <div class="icon-cell"><img src="../public/images/database-cisco.png" alt=""><span>DB</span></div>
+    <div class="icon-cell"><img src="../public/images/LOCK-CISCO.png" alt=""><span>Seguridad</span></div>
+    <div class="icon-cell"><img src="../public/images/wireless-router-azul-cisco.png" alt=""><span>Wi-Fi</span></div>
+    <div class="icon-cell"><img src="../public/images/acces-point-cisco.png" alt=""><span>AP</span></div>
+    <div class="icon-cell"><img src="../public/images/computer.png" alt=""><span>PC</span></div>
+    <div class="icon-cell"><img src="../public/images/LAPTOP-AZUL-CISCO.png" alt=""><span>Portátil</span></div>
+    <div class="icon-cell"><img src="../public/images/phone-azul-cisco.png" alt=""><span>Teléfono</span></div>
+    <div class="icon-cell"><img src="../public/images/printer-cisco.png" alt=""><span>Impresora</span></div>
+    <div class="icon-cell"><img src="../public/images/cisco-nexus-9300-series.png" alt=""><span>Nexus</span></div>
+    <div class="icon-cell"><img src="../public/images/3d-wifi.png" alt=""><span>Wi-Fi 3D</span></div>
+    <div class="icon-cell"><img src="../public/images/building-cisco.png" alt=""><span>Edificio</span></div>
+    <div class="icon-cell"><img src="../public/images/content-service-router.png" alt=""><span>CSR</span></div>
+  </div>
+</section>
+
+<!-- ================= MULTI-CLOUD ================= -->
+<section class="wrap reveal">
+  <span class="kicker">Arquitecturas cloud</span>
+  <h2 class="title">Multi-nube incluido</h2>
+  <p class="lead">Iconos oficiales de las tres grandes nubes para tus diagramas de arquitectura.</p>
+  <div class="clouds">
+    <div class="cloud aws">
+      <img src="../public/images_cloud/asw_images/AWS-Account_32.png" alt="AWS">
+      <h3>AWS</h3>
+      <p style="color:var(--muted)">49 iconos de arquitectura</p>
+    </div>
+    <div class="cloud azure">
+      <div class="big">🔷</div>
+      <h3>Azure</h3>
+      <p style="color:var(--muted)">693 iconos (SVG)</p>
+    </div>
+    <div class="cloud gcp">
+      <img src="../public/images_cloud/google-cloud/Apigee-512-color.png" alt="GCP">
+      <h3>Google Cloud</h3>
+      <p style="color:var(--muted)">45 iconos a color</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMANDOS ================= -->
+<section class="wrap reveal" id="comandos">
+  <span class="kicker">Cómo empezar</span>
+  <h2 class="title">De cero a presentación en 3 pasos</h2>
+  <p class="lead">Solo necesitas Node.js ≥ 18.</p>
+  <div class="term">
+    <div class="term-bar">
+      <span class="dot" style="background:#ff5f56"></span>
+      <span class="dot" style="background:#ffbd2e"></span>
+      <span class="dot" style="background:#27c93f"></span>
+    </div>
+    <div class="term-body">
+      <div class="cmt"># 1) Instalar dependencias</div>
+      <div><span class="p1">➜</span> npm install</div>
+      <br>
+      <div class="cmt"># 2) Ver en el navegador (localhost:3030)</div>
+      <div><span class="p2">➜</span> npm run dev</div>
+      <br>
+      <div class="cmt"># 3) Exportar a PDF o compilar la web</div>
+      <div><span class="p3">➜</span> npm run export:per-slide</div>
+      <div><span class="p3">➜</span> npm run build</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <p><strong>SOSISLIDE.DEV</strong> — Slidev + diagramas + PDF interactivo + web estática.</p>
+    <p style="margin-top:8px;font-size:13px">Este archivo es 100% autónomo: ábrelo con doble clic. Para la presentación real usa <code>npm run dev</code>.</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+
+</body>
+</html>
